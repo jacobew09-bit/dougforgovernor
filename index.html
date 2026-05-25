@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doug Murray — Alabama Boys State 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:       #0d1b3e;
+      --navy-mid:   #102040;
+      --navy-card:  #152c52;
+      --navy-dark:  #08112a;
+      --navy-border:#1e3a6a;
+      --red:        #b52b27;
+      --red-bright: #c0392b;
+      --gold:       #f5e6c8;
+      --gold-dim:   #c8bfa8;
+      --slate:      #7a9ab8;
+      --slate-dark: #3a5a78;
+      --yellow:     #f7c700;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'EB Garamond', Georgia, serif;
+      background: var(--navy);
+      color: var(--gold-dim);
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--navy-dark);
+      border-bottom: 2px solid var(--red);
+      padding: 0.8rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.8rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--slate);
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--navy);
+      padding: 5rem 2rem 4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 25% 20%, rgba(181,43,39,0.07) 0%, transparent 55%),
+        radial-gradient(ellipse at 75% 80%, rgba(90,143,176,0.05) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    .stars-row {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      margin-bottom: 1.4rem;
+    }
+
+    .star {
+      color: var(--red-bright);
+      font-size: 24px;
+      animation: starpulse 2.8s ease-in-out infinite;
+      display: inline-block;
+    }
+
+    .star:nth-child(2) { animation-delay: 0.3s; }
+    .star:nth-child(3) { animation-delay: 0.6s; }
+    .star:nth-child(4) { animation-delay: 0.9s; }
+    .star:nth-child(5) { animation-delay: 1.2s; }
+
+    @keyframes starpulse {
+      0%, 100% { opacity: 0.6; text-shadow: none; }
+      50%       { opacity: 1;   text-shadow: 0 0 12px rgba(192,57,43,0.8); }
+    }
+
+    h1.hero-name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.8rem, 8vw, 4.5rem);
+      font-weight: 900;
+      color: var(--gold);
+      letter-spacing: 0.02em;
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-tag {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--slate);
+      margin-bottom: 1.6rem;
+    }
+
+    .divider {
+      width: 80px;
+      height: 2px;
+      background: var(--red);
+      margin: 0 auto 1.8rem;
+    }
+
+    .hero-quote {
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--gold-dim);
+      max-width: 560px;
+      margin: 0 auto 1rem;
+      line-height: 1.6;
+    }
+
+    .hero-sub {
+      font-size: 0.95rem;
+      color: var(--slate);
+      max-width: 480px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.6;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 1rem;
+      font-weight: 500;
+      border: 1.5px solid;
+      transition: background 0.2s, color 0.2s, transform 0.15s;
+      cursor: pointer;
+    }
+
+    .btn:active { transform: scale(0.97); }
+
+    .btn-ig  { color: var(--gold-dim); border-color: var(--red-bright); background: transparent; }
+    .btn-ig:hover  { background: var(--red-bright); color: #fff; }
+
+    .btn-sc  { color: var(--gold-dim); border-color: var(--yellow); background: transparent; }
+    .btn-sc:hover  { background: var(--yellow); color: #111; }
+
+    .btn-ph  { color: var(--gold-dim); border-color: #5a8fb0; background: transparent; }
+    .btn-ph:hover  { background: #5a8fb0; color: #fff; }
+
+    .btn-em  { color: var(--gold-dim); border-color: #4a7a5a; background: transparent; }
+    .btn-em:hover  { background: #4a7a5a; color: #fff; }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: 4rem 2rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--red-bright);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+
+    .section-rule {
+      width: 48px;
+      height: 2px;
+      background: var(--red);
+      margin-bottom: 2rem;
+    }
+
+    /* ── CREDENTIALS ── */
+    .cred-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .cred-card {
+      background: var(--navy-card);
+      border: 1px solid var(--navy-border);
+      border-radius: 12px;
+      padding: 1.2rem 1.3rem;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .cred-card:hover {
+      border-color: var(--red);
+      transform: translateY(-2px);
+    }
+
+    .cred-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .cred-icon svg { width: 12px; height: 12px; }
+
+    .cred-title {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--gold);
+      line-height: 1.25;
+    }
+
+    .cred-desc {
+      font-size: 0.88rem;
+      color: var(--slate);
+      margin-top: 4px;
+    }
+
+    /* ── CONNECT ── */
+    #connect { background: var(--navy-mid); border-radius: 0; }
+    #connect-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+    }
+
+    .social-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 18px;
+      background: var(--navy-card);
+      border: 1px solid var(--navy-border);
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--gold-dim);
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 1rem;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .social-link:hover {
+      background: #1e3a6a;
+      border-color: var(--slate);
+      color: var(--gold);
+    }
+
+    .social-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .si-ig { background: linear-gradient(135deg, #833ab4, #fd1d1d, #f56040); }
+    .si-sc { background: #f7c700; }
+    .si-ph { background: #1a4a6a; }
+    .si-em { background: #2a5a3a; }
+
+    .social-icon svg { width: 20px; height: 20px; fill: #fff; }
+    .si-sc svg { fill: #111; }
+
+    .social-text {}
+    .social-platform {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--slate-dark);
+    }
+    .social-handle {
+      font-weight: 500;
+      color: var(--gold-dim);
+    }
+
+    .social-arrow {
+      margin-left: auto;
+      color: var(--slate-dark);
+      font-size: 1.2rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy-dark);
+      border-top: 2px solid var(--red);
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .footer-stars {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-star { color: var(--red); font-size: 12px; }
+
+    .footer-name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.1rem;
+      color: var(--slate);
+      margin-bottom: 0.3rem;
+    }
+
+    .footer-badge {
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--slate-dark);
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 600px) {
+      .nav-links { gap: 1rem; }
+      .nav-links a { font-size: 0.75rem; }
+      section { padding: 3rem 1.2rem; }
+      #connect-inner { padding: 3rem 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-name">Doug Murray</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#credentials">Credentials</a></li>
+      <li><a href="#connect">Connect</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero" id="about">
+    <div class="stars-row">
+      <span class="star">★</span>
+      <span class="star">★</span>
+      <span class="star">★</span>
+      <span class="star">★</span>
+      <span class="star">★</span>
+    </div>
+    <h1 class="hero-name">Doug Murray</h1>
+    <div class="hero-tag">Alabama Boys State 2026</div>
+    <div class="divider"></div>
+    <p class="hero-quote">"Leadership and learning are indispensable to each other" — President John F. Kennedy</p>
+    <p class="hero-sub">Real leadership requires listening and understanding. I'm ready to learn from you so I can lead for you.</p>
+    <div class="btn-row">
+      <a class="btn btn-ig" href="https://instagram.com/doug.murr" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        @doug.murr
+      </a>
+      <a class="btn btn-sc" href="https://snapchat.com/add/d_murr5" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12.206.793c.99 0 4.347.276 5.93 3.821.529 1.193.403 3.219.299 4.847l-.011.177c-.007.15.082.3.232.348.43.139 1.227-.086 1.982-.498.105-.059.26-.078.39-.023.1.04.206.132.198.285-.015.233-.172.492-.574.753-.126.082-.36.21-.704.397-.453.25-.715.484-.702.762.01.21.226.379.595.459.393.086.668.203.74.234.265.109.563.327.529.635-.038.339-.416.558-.78.561-.188.001-.34-.038-.487-.072-.19-.042-.377-.087-.604-.087-.287 0-.545.09-.857.339-.607.481-1.093 1.403-2.103 2.094-1.11.765-2.351.923-3.41.923-1.06 0-2.302-.158-3.413-.923-1.01-.691-1.496-1.613-2.104-2.094-.312-.25-.568-.339-.856-.339-.226 0-.413.044-.603.088-.148.034-.299.073-.489.072-.363-.003-.741-.223-.779-.562-.034-.307.264-.525.528-.634.072-.03.347-.147.741-.235.369-.08.584-.248.593-.458.014-.278-.249-.512-.702-.762-.344-.187-.578-.315-.704-.397-.403-.261-.559-.52-.574-.753-.01-.154.097-.246.198-.285.13-.055.284-.036.39.023.755.412 1.55.637 1.982.498.15-.048.239-.198.232-.348l-.011-.177c-.104-1.628-.23-3.654.299-4.847C7.86 1.07 11.216.793 12.207.793z"/></svg>
+        d_murr5
+      </a>
+      <a class="btn btn-ph" href="tel:+12567975581">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+        (256) 797-5581
+      </a>
+      <a class="btn btn-em" href="mailto:murray.doug25@gmail.com">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        Email me
+      </a>
+    </div>
+  </div>
+
+  <!-- CREDENTIALS -->
+  <section id="credentials">
+    <div class="section-label">Experience</div>
+    <div class="section-title">Credentials</div>
+    <div class="section-rule"></div>
+    <div class="cred-grid">
+      <div class="cred-card">
+        <div class="cred-icon">
+          <svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <div class="cred-title">Gubernatorial Campaign Intern</div>
+          <div class="cred-desc">Real political experience on the ground</div>
+        </div>
+      </div>
+      <div class="cred-card">
+        <div class="cred-icon">
+          <svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <div class="cred-title">Eagle Scout Candidate</div>
+          <div class="cred-desc">Service, leadership, character</div>
+        </div>
+      </div>
+      <div class="cred-card">
+        <div class="cred-icon">
+          <svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <div class="cred-title">Model UN Record-Holder</div>
+          <div class="cred-desc">Proven negotiator & speaker</div>
+        </div>
+      </div>
+      <div class="cred-card">
+        <div class="cred-icon">
+          <svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <div class="cred-title">3× Club President</div>
+          <div class="cred-desc">Leads by example, not just title</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONNECT -->
+  <div id="connect">
+    <div id="connect-inner">
+      <div class="section-label">Get in touch</div>
+      <div class="section-title">Connect</div>
+      <div class="section-rule"></div>
+      <div class="social-list">
+        <a class="social-link" href="https://instagram.com/doug.murr" target="_blank" rel="noopener">
+          <div class="social-icon si-ig">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </div>
+          <div class="social-text">
+            <div class="social-platform">Instagram</div>
+            <div class="social-handle">@doug.murr</div>
+          </div>
+          <span class="social-arrow">›</span>
+        </a>
+        <a class="social-link" href="https://snapchat.com/add/d_murr5" target="_blank" rel="noopener">
+          <div class="social-icon si-sc">
+            <svg viewBox="0 0 24 24" fill="#111"><path d="M12.206.793c.99 0 4.347.276 5.93 3.821.529 1.193.403 3.219.299 4.847l-.011.177c-.007.15.082.3.232.348.43.139 1.227-.086 1.982-.498.105-.059.26-.078.39-.023.1.04.206.132.198.285-.015.233-.172.492-.574.753-.126.082-.36.21-.704.397-.453.25-.715.484-.702.762.01.21.226.379.595.459.393.086.668.203.74.234.265.109.563.327.529.635-.038.339-.416.558-.78.561-.188.001-.34-.038-.487-.072-.19-.042-.377-.087-.604-.087-.287 0-.545.09-.857.339-.607.481-1.093 1.403-2.103 2.094-1.11.765-2.351.923-3.41.923-1.06 0-2.302-.158-3.413-.923-1.01-.691-1.496-1.613-2.104-2.094-.312-.25-.568-.339-.856-.339-.226 0-.413.044-.603.088-.148.034-.299.073-.489.072-.363-.003-.741-.223-.779-.562-.034-.307.264-.525.528-.634.072-.03.347-.147.741-.235.369-.08.584-.248.593-.458.014-.278-.249-.512-.702-.762-.344-.187-.578-.315-.704-.397-.403-.261-.559-.52-.574-.753-.01-.154.097-.246.198-.285.13-.055.284-.036.39.023.755.412 1.55.637 1.982.498.15-.048.239-.198.232-.348l-.011-.177c-.104-1.628-.23-3.654.299-4.847C7.86 1.07 11.216.793 12.207.793z"/></svg>
+          </div>
+          <div class="social-text">
+            <div class="social-platform">Snapchat</div>
+            <div class="social-handle">d_murr5</div>
+          </div>
+          <span class="social-arrow">›</span>
+        </a>
+        <a class="social-link" href="tel:+12567975581">
+          <div class="social-icon si-ph">
+            <svg viewBox="0 0 24 24" fill="white"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          </div>
+          <div class="social-text">
+            <div class="social-platform">Phone</div>
+            <div class="social-handle">(256) 797-5581</div>
+          </div>
+          <span class="social-arrow">›</span>
+        </a>
+        <a class="social-link" href="mailto:murray.doug25@gmail.com">
+          <div class="social-icon si-em">
+            <svg viewBox="0 0 24 24" fill="white"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </div>
+          <div class="social-text">
+            <div class="social-platform">Email</div>
+            <div class="social-handle">murray.doug25@gmail.com</div>
+          </div>
+          <span class="social-arrow">›</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-stars">
+      <span class="footer-star">★</span>
+      <span class="footer-star">★</span>
+      <span class="footer-star">★</span>
+    </div>
+    <div class="footer-name">Doug Murray</div>
+    <div class="footer-badge">Alabama Boys State 2026</div>
+  </footer>
+
+</body>
+</html>
